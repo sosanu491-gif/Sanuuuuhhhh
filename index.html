@@ -1,0 +1,286 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Menu</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+body{
+background:#efefef;
+}
+.hero{
+height:260px;
+background:
+linear-gradient(
+rgba(0,0,0,.35),
+rgba(0,0,0,.35)
+),
+url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+background-size:cover;
+padding:40px 20px;
+color:white;
+}
+.logo{
+text-align:center;
+font-size:34px;
+font-weight:bold;
+margin-top:20px;
+}
+.search{
+margin-top:35px;
+width:100%;
+padding:18px;
+border:none;
+border-radius:18px;
+font-size:18px;
+}
+.tabs{
+display:flex;
+gap:12px;
+padding:18px;
+overflow:auto;
+}
+.tab{
+padding:14px 24px;
+background:white;
+border-radius:16px;
+white-space:nowrap;
+}
+.active{
+background:#ff6b00;
+color:white;
+}
+.menu{
+padding:15px;
+}
+.card{
+background:white;
+border-radius:28px;
+padding:18px;
+display:flex;
+gap:16px;
+margin-bottom:18px;
+box-shadow:
+0 5px 20px
+rgba(0,0,0,.08);
+}
+.card img{
+width:120px;
+height:120px;
+border-radius:18px;
+object-fit:cover;
+}
+.name{
+font-size:18px;
+font-weight:bold;
+}
+.price{
+color:#ff6b00;
+font-size:18px;
+margin-top:10px;
+}
+.add{
+margin-top:12px;
+background:#ff6b00;
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:14px;
+}
+.cart{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+background:white;
+border-radius:35px 35px 0 0;
+padding:22px;
+box-shadow:
+0 -10px 50px
+rgba(0,0,0,.2);
+}
+.input{
+width:100%;
+padding:16px;
+border:none;
+background:#f3f3f3;
+border-radius:16px;
+margin-top:10px;
+}
+.order{
+width:100%;
+padding:18px;
+margin-top:18px;
+border:none;
+background:#ff6b00;
+color:white;
+border-radius:18px;
+font-size:18px;
+}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="logo">
+FOBB
+</div>
+<input
+class="search"
+placeholder="Search for a dish..."
+>
+</div>
+<div class="tabs">
+<div class="tab active">
+All
+</div>
+<div class="tab">
+Mojito
+</div>
+<div class="tab">
+Cold Coffee
+</div>
+<div class="tab">
+Shakes
+</div>
+</div>
+<div
+class="menu"
+id="menu">
+</div>
+<div class="cart">
+<h1>Your Order</h1>
+<br>
+Seat
+<input
+readonly
+class="input"
+id="seat"
+>
+<br><br>
+Grand Total
+<h1>
+₹
+<span id="total">
+0
+</span>
+</h1>
+<button
+class="order"
+onclick="send()">
+Confirm Order via WhatsApp →
+</button>
+</div>
+<script>
+const seat=
+new URLSearchParams(
+location.search
+)
+.get("seat")
+||
+"T1";
+document
+.getElementById(
+"seat"
+)
+.value=
+seat;
+const food=[
+[
+"Mango Milk Shake",
+80,
+"https://images.unsplash.com/photo-1623065422902-30a2d299bbe4"
+],
+[
+"Banana Milk Shake",
+80,
+"https://images.unsplash.com/photo-1572490122747-3968b75cc699"
+],
+[
+"Cold Coffee",
+100,
+"https://images.unsplash.com/photo-1578314675249-a6910f80cc4e"
+],
+[
+"Strawberry Mojito",
+80,
+"https://images.unsplash.com/photo-1556679343-c7306c1976bc"
+]
+];
+let cart={};
+function load(){
+let h="";
+food.forEach((f,i)=>{
+cart[i]=0;
+h+=`
+<div class=card>
+<img src="${f[2]}">
+<div>
+<div class=name>
+${f[0]}
+</div>
+<div class=price>
+₹${f[1]}
+</div>
+<button
+class=add
+onclick="add(${i})">
++ Add
+</button>
+</div>
+</div>
+`;
+});
+menu.innerHTML=h;
+}
+load();
+function add(i){
+cart[i]++;
+calc();
+}
+function calc(){
+let t=0;
+food.forEach(
+(f,i)=>{
+t+=
+cart[i]*
+f[1];
+}
+);
+total.innerText=t;
+}
+function send(){
+let msg=
+"🍽 ORDER\n\n";
+msg+=
+"Seat: "+seat+
+"\n\n";
+let amount=0;
+food.forEach(
+(f,i)=>{
+if(cart[i]){
+msg+=
+f[0]+
+" × "+cart[i]+
+"\n";
+amount+=
+cart[i]*f[1];
+}
+}
+);
+msg+=
+"\nTOTAL ₹"+amount;
+window.open(
+"https://wa.me/916299386787?text="+
+encodeURIComponent(msg)
+);
+}
+</script>
+</body>
+</html>
